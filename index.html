@@ -2676,7 +2676,7 @@ html[data-view="cover"] main { padding-top: 16px; }
           <strong>The Friction:</strong> AI coding agents are context-blind. Standard file tools run blind recursive grep or cat entire directories, dumping 10,000+ lines of raw code into prompts. This burns tokens, blows past model context limits, triggers severe hallucinations, and causes models to lose architectural coherence.
         </div>
         <div class="foundry-solution">
-          <strong>The Breakthrough:</strong> A local semantic knowledge hub built in Rust and SurrealDB v2 that models polyglot codebases as rich AST graphs with 384-dim HNSW vector search. Features a real-time Live-Watch daemon that detects filesystem events to incrementally re-index AST deltas on save, and native Symbolic LSP Analytics (definition lookup, reverse call-graph lineage, and 2-hop condensed subgraphs). Enforces a strict mathematical token budget (&le;1,500 tokens per slice) to completely eliminate context bloat.
+          <strong>The Breakthrough:</strong> A local semantic knowledge hub built in Rust and SurrealDB v2 that models polyglot codebases as rich AST graphs with 384-dim HNSW vector search. Features a Two-Pass Ingestion Engine with global forward-reference edge resolution, an AI-Native Scale-Adaptive Galaxy Cosmology ($K_{\text{adaptive}}$ with Newman modularity guards), a real-time Live-Watch daemon for incremental delta sync, and native Symbolic LSP Analytics (definition lookup, reverse call-graph lineage, and 2-hop condensed subgraphs &le;1,500 tokens).
         </div>
       </div>
       <div>
@@ -2684,6 +2684,8 @@ html[data-view="cover"] main { padding-top: 16px; }
           <span class="foundry-chip">Rust</span>
           <span class="foundry-chip">SurrealDB v2</span>
           <span class="foundry-chip">Tree-Sitter AST</span>
+          <span class="foundry-chip">Two-Pass Ingestion</span>
+          <span class="foundry-chip">AI-Native Cosmology</span>
           <span class="foundry-chip">Live-Watch Daemon</span>
           <span class="foundry-chip">Symbolic LSP Analytics</span>
           <span class="foundry-chip">384d HNSW Vector</span>

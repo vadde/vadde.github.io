@@ -65,6 +65,50 @@ jobs:
           print(f"✅ All {len(anchors)} internal anchors resolve to valid DOM targets.")
           '
 
+      - name: Validate Typographic & Mathematical Integrity
+        run: |
+          python3 -c '
+          from html.parser import HTMLParser
+          import re, sys
+
+          class MathAuditor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.stack = []
+                  self.errors = []
+
+              def handle_starttag(self, tag, attrs):
+                  self.stack.append(tag)
+
+              def handle_endtag(self, tag):
+                  if self.stack and self.stack[-1] == tag:
+                      self.stack.pop()
+
+              def handle_data(self, data):
+                  if any(t in self.stack for t in ["style", "script", "math"]):
+                      return
+                  line = self.getpos()[0]
+                  raw_dollars = re.findall(r"\$([^\$]+)\$", data)
+                  for rd in raw_dollars:
+                      if not re.match(r"^[\d,\.]+[KkMmBb]?$", rd.strip()):
+                          self.errors.append((line, f"Unrendered LaTeX dollar expression: ${rd}$"))
+                  if "\\" in data and "\\(" not in data and "\\)" not in data:
+                      self.errors.append((line, f"Raw backslash detected in DOM text: {data.strip()[:80]}"))
+                  if re.search(r"(\*\*|__)[^\s]+", data):
+                      self.errors.append((line, f"Raw markdown bold marker: {data.strip()[:80]}"))
+
+          auditor = MathAuditor()
+          with open("index.html", "r", encoding="utf-8") as f:
+              auditor.feed(f.read())
+
+          if auditor.errors:
+              print(f"❌ Found {len(auditor.errors)} typographic defects in index.html:")
+              for l, m in auditor.errors:
+                  print(f"  Line {l}: {m}")
+              sys.exit(1)
+          print("✅ Typographic & Mathematical Integrity Gate passed: 0 defects found.")
+          '
+
   security-scan:
     name: Gitleaks Secret Audit
     runs-on: ubuntu-latest

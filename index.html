@@ -1194,6 +1194,27 @@ html[data-view="cover"] main { padding-top: 16px; }
   text-transform: uppercase;
   margin-right: 4px;
 }
+/* W3C MathML Core & Mathematical Typography */
+math.math-expr,
+.math-expr {
+  font-family: 'KaTeX_Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif;
+  font-size: 1.05em;
+  font-style: normal;
+  vertical-align: -0.05em;
+}
+math.math-expr mi,
+.math-expr i {
+  font-style: italic;
+  font-weight: 600;
+  padding-right: 1px;
+}
+math.math-expr mtext,
+.math-expr sub {
+  font-family: inherit;
+  font-size: 0.76em;
+  font-style: normal;
+  font-weight: 500;
+}
 .foundry-chips {
   display: flex;
   flex-wrap: wrap;
@@ -2676,7 +2697,7 @@ html[data-view="cover"] main { padding-top: 16px; }
           <strong>The Friction:</strong> AI coding agents are context-blind. Standard file tools run blind recursive grep or cat entire directories, dumping 10,000+ lines of raw code into prompts. This burns tokens, blows past model context limits, triggers severe hallucinations, and causes models to lose architectural coherence.
         </div>
         <div class="foundry-solution">
-          <strong>The Breakthrough:</strong> A local semantic knowledge hub built in Rust and SurrealDB v2 that models polyglot codebases as rich AST graphs with 384-dim HNSW vector search. Features a Two-Pass Ingestion Engine with global forward-reference edge resolution, an AI-Native Scale-Adaptive Galaxy Cosmology ($K_{\text{adaptive}}$ with Newman modularity guards), a real-time Live-Watch daemon for incremental delta sync, and native Symbolic LSP Analytics (definition lookup, reverse call-graph lineage, and 2-hop condensed subgraphs &le;1,500 tokens).
+          <strong>The Breakthrough:</strong> A local semantic knowledge hub built in Rust and SurrealDB v2 that models polyglot codebases as rich AST graphs with 384-dim HNSW vector search. Features a Two-Pass Ingestion Engine with global forward-reference edge resolution, an AI-Native Scale-Adaptive Galaxy Cosmology (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="math-expr"><msub><mi>K</mi><mtext>adaptive</mtext></msub></math> with Newman modularity guards), a real-time Live-Watch daemon for incremental delta sync, and native Symbolic LSP Analytics (definition lookup, reverse call-graph lineage, and 2-hop condensed subgraphs &le;1,500 tokens).
         </div>
       </div>
       <div>
@@ -3754,6 +3775,51 @@ html[data-view="cover"] main { padding-top: 16px; }
     nodes.forEach(n => { n.dot.setAttribute('fill', commColor(n.c)); n.ring.setAttribute('stroke', commColor(n.c)); });
   });
   themeObs.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ========== Progressive Currency-Safe LaTeX Hydrator ==========
+  (function initMathEngine() {
+    // Only load KaTeX if explicit LaTeX delimiters \(...\) or $$...$$ or .math elements exist
+    const hasExplicitLatex = document.querySelector('.math, [data-latex]') ||
+      /\\\([^\)]+\\\)|\$\$[^\$]+\$\$/.test(document.body.innerHTML);
+    if (!hasExplicitLatex) return;
+
+    const loadKaTeX = () => {
+      if (window.katex) return;
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css';
+      document.head.appendChild(link);
+
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js';
+      script.defer = true;
+      script.onload = () => {
+        const auto = document.createElement('script');
+        auto.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js';
+        auto.defer = true;
+        auto.onload = () => {
+          if (window.renderMathInElement) {
+            window.renderMathInElement(document.body, {
+              delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '\\(', right: '\\)', display: false}
+              ],
+              ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+              throwOnError: false
+            });
+          }
+        };
+        document.head.appendChild(auto);
+      };
+      document.head.appendChild(script);
+    };
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadKaTeX, { timeout: 4000 });
+    } else {
+      window.addEventListener('load', () => setTimeout(loadKaTeX, 2000));
+    }
+  })();
 
 })();
 </script>

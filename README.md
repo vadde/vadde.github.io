@@ -13,7 +13,7 @@ This repository is connected to **two** hosting platforms. Pushing to the `maste
 
 ## 📁 Structure
 
-- `index.html`: The fully self-contained HTML/CSS/JS resume file with embedded career graph and view switcher.
+- `index.html`: The fully self-contained HTML/CSS/JS resume, cover letter, and **Engineering Foundry** (`?view=foundry`) highlighting autonomous systems, AI tooling cockpits, and the live-federated [re:Invent Compendium](https://vadde.github.io/re-Invent/) preview studio (`catalog/manifest.json`).
 - `assets/`: Contains social media OpenGraph / Twitter preview assets (`preview.png`).
 - `audio/`: Contains the background soundtrack referenced by the HTML (`theme.mp3`).
 - `README.md`: This file.
